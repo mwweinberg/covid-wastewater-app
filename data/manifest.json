@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-08T18:19:41+00:00",
+ "generatedAt": "2026-12-09T20:53:18+00:00",
  "cities": [
   {
    "cityId": "berlin",
@@ -12,7 +12,7 @@
     "fluB",
     "rsv"
    ],
-   "latestSampleDate": "2026-11-22",
+   "latestSampleDate": "2026-11-29",
    "readout": "Well above the threshold (estimated for today)"
   },
   {
