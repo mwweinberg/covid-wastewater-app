@@ -1,0 +1,236 @@
+{
+ "reports": {
+  "2026_2027/2026-43": {
+   "year": 2026,
+   "week": 43,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-43.pdf",
+   "stand": "2026-10-27",
+   "weeks": [
+    {
+     "isoWeek": "2026-W40",
+     "samples": 123,
+     "positives": 2
+    },
+    {
+     "isoWeek": "2026-W41",
+     "samples": 122,
+     "positives": 3
+    },
+    {
+     "isoWeek": "2026-W42",
+     "samples": 131,
+     "positives": 3
+    },
+    {
+     "isoWeek": "2026-W43",
+     "samples": 76,
+     "positives": 2
+    }
+   ],
+   "publishedCovidPer100k": null
+  },
+  "2026_2027/2026-44": {
+   "year": 2026,
+   "week": 44,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-44.pdf",
+   "stand": "2026-11-03",
+   "weeks": [
+    {
+     "isoWeek": "2026-W41",
+     "samples": 122,
+     "positives": 3
+    },
+    {
+     "isoWeek": "2026-W42",
+     "samples": 133,
+     "positives": 4
+    },
+    {
+     "isoWeek": "2026-W43",
+     "samples": 112,
+     "positives": 3
+    },
+    {
+     "isoWeek": "2026-W44",
+     "samples": 90,
+     "positives": 4
+    }
+   ],
+   "publishedCovidPer100k": null
+  },
+  "2026_2027/2026-45": {
+   "year": 2026,
+   "week": 45,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-45.pdf",
+   "stand": "2026-11-10",
+   "weeks": [
+    {
+     "isoWeek": "2026-W42",
+     "samples": 133,
+     "positives": 4
+    },
+    {
+     "isoWeek": "2026-W43",
+     "samples": 112,
+     "positives": 3
+    },
+    {
+     "isoWeek": "2026-W44",
+     "samples": 118,
+     "positives": 5
+    },
+    {
+     "isoWeek": "2026-W45",
+     "samples": 126,
+     "positives": 4
+    }
+   ],
+   "publishedCovidPer100k": null
+  },
+  "2026_2027/2026-46": {
+   "year": 2026,
+   "week": 46,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-46.pdf",
+   "stand": "2026-11-17",
+   "weeks": [
+    {
+     "isoWeek": "2026-W43",
+     "samples": 112,
+     "positives": 3
+    },
+    {
+     "isoWeek": "2026-W44",
+     "samples": 118,
+     "positives": 5
+    },
+    {
+     "isoWeek": "2026-W45",
+     "samples": 131,
+     "positives": 4
+    },
+    {
+     "isoWeek": "2026-W46",
+     "samples": 134,
+     "positives": 7
+    }
+   ],
+   "publishedCovidPer100k": null
+  },
+  "2026_2027/2026-47": {
+   "year": 2026,
+   "week": 47,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-47.pdf",
+   "stand": "2026-11-24",
+   "weeks": [
+    {
+     "isoWeek": "2026-W44",
+     "samples": 119,
+     "positives": 5
+    },
+    {
+     "isoWeek": "2026-W45",
+     "samples": 132,
+     "positives": 4
+    },
+    {
+     "isoWeek": "2026-W46",
+     "samples": 170,
+     "positives": 8
+    },
+    {
+     "isoWeek": "2026-W47",
+     "samples": 160,
+     "positives": 10
+    }
+   ],
+   "publishedCovidPer100k": null
+  },
+  "2026_2027/2026-48": {
+   "year": 2026,
+   "week": 48,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-48.pdf",
+   "stand": "2026-12-01",
+   "weeks": [
+    {
+     "isoWeek": "2026-W45",
+     "samples": 132,
+     "positives": 4
+    },
+    {
+     "isoWeek": "2026-W46",
+     "samples": 171,
+     "positives": 8
+    },
+    {
+     "isoWeek": "2026-W47",
+     "samples": 169,
+     "positives": 11
+    },
+    {
+     "isoWeek": "2026-W48",
+     "samples": 167,
+     "positives": 18
+    }
+   ],
+   "publishedCovidPer100k": null
+  },
+  "2026_2027/2026-49": {
+   "year": 2026,
+   "week": 49,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-49.pdf",
+   "stand": "2026-12-08",
+   "weeks": [
+    {
+     "isoWeek": "2026-W46",
+     "samples": 171,
+     "positives": 8
+    },
+    {
+     "isoWeek": "2026-W47",
+     "samples": 170,
+     "positives": 11
+    },
+    {
+     "isoWeek": "2026-W48",
+     "samples": 182,
+     "positives": 20
+    },
+    {
+     "isoWeek": "2026-W49",
+     "samples": 174,
+     "positives": 14
+    }
+   ],
+   "publishedCovidPer100k": null
+  },
+  "2026_2027/2026-50": {
+   "year": 2026,
+   "week": 50,
+   "url": "https://influenza.rki.de/Wochenberichte/2026_2027/2026-50.pdf",
+   "stand": "2026-12-15",
+   "weeks": [
+    {
+     "isoWeek": "2026-W47",
+     "samples": 170,
+     "positives": 11
+    },
+    {
+     "isoWeek": "2026-W48",
+     "samples": 182,
+     "positives": 20
+    },
+    {
+     "isoWeek": "2026-W49",
+     "samples": 184,
+     "positives": 16
+    },
+    {
+     "isoWeek": "2026-W50",
+     "samples": 198,
+     "positives": 28
+    }
+   ],
+   "publishedCovidPer100k": 600
+  }
+ }
+}
