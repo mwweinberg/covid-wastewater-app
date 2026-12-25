@@ -2,7 +2,8 @@
 """Slice public wastewater feeds into small per-city JSON files for the app.
 
 Sources
-  Berlin : RKI AMELAG per-site TSV (GitHub) + national aggregate TSV
+  Berlin : RKI AMELAG per-site TSV (GitHub) + national aggregate TSV;
+           RKI ARE-Wochenbericht + GrippeWeb for the weekly cross-check (rki_crosscheck.py)
   NYC    : NYC Open Data Socrata f7dc-2q9f (COVID concentration) + CDC WVAL (fill-in, flu/RSV, official category)
   DC     : CDC Wastewater Viral Activity Level dataset atcp-73re, site ID:300 (Blue Plains)
 
@@ -16,6 +17,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import wastewater_threshold as wt  # noqa: E402
+import rki_crosscheck  # noqa: E402
 
 RKI_SITES = "https://raw.githubusercontent.com/robert-koch-institut/Abwassersurveillance_AMELAG/main/amelag_einzelstandorte.tsv"
 RKI_AGG = "https://raw.githubusercontent.com/robert-koch-institut/Abwassersurveillance_AMELAG/main/amelag_aggregierte_kurve.tsv"
@@ -170,6 +172,14 @@ def build_berlin(args):
         "note": "Flow-normalised concentrations from Ruhleben, Waßmannsdorf and Schönerlinde, population-weighted with fixed plant offsets, "
                 "2-week trailing mean. Only data since the April 2024 laboratory change is shown; earlier values came from other labs and are 20–40× lower.",
     })
+
+    # Weekly cross-check against RKI's ARE-Wochenbericht; informational, must never break the feed.
+    try:
+        pathogens[0]["crossCheck"] = rki_crosscheck.build(weekly, args.out) if weekly else None
+    except Exception as e:
+        log(f"!! berlin cross-check failed: {e!r}"); pathogens[0]["crossCheck"] = None
+    if pathogens[0]["crossCheck"]:
+        log(f"berlin cross-check: {pathogens[0]['crossCheck']['status']} | {pathogens[0]['crossCheck']['detail']}")
 
     # Flu A/B, RSV: RKI's smoothed series as before (no lab changes in these series)
     for pid, typ in RKI_PATHOGENS.items():

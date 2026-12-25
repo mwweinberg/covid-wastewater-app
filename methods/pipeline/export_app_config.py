@@ -105,7 +105,8 @@ def main():
                 "unit": "CDC wastewater viral activity level",
             },
         },
-        "cdc_restatement": {"drop_top_share": 0.02, "tolerance": 0.01, "max_resid_sd_log10": 0.05},
+        # nyc_recent_weeks: NYC's CDC mapping is fitted on the newest N shared weeks only (CDC restates in segments).
+        "cdc_restatement": {"drop_top_share": 0.02, "tolerance": 0.01, "max_resid_sd_log10": 0.05, "nyc_recent_weeks": 26},
         # CDC WVAL category cut-offs (upper bounds of Very Low / Low / Moderate / High), August 2026,
         # from cdc.gov/wastewater/about/wval.html and checked against site_wval_category in the data.
         # CDC re-evaluates them every August: check then.

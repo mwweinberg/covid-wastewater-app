@@ -104,15 +104,22 @@ def one_in_n(prev, cfg):
     return f"about 1 in {int(round(n, digits)):,}"
 
 
-def restatement_map(snapshot, current, rcfg):
+def restatement_map(snapshot, current, rcfg, last_weeks=None):
     """How CDC rescaled a site's WVAL history since the frozen snapshot.
 
     WVAL = exp((ln c - baseline) / sd), so a new baseline/sd changes log WVAL
     by a straight line: log10 new = alpha + beta * log10 old. Fitted by least
     squares over the weeks present in both {week: log10} dicts, ignoring the
     top `drop_top_share` of snapshot values (CDC caps extremes).
+    `last_weeks`: fit and check only the newest N shared weeks. CDC restates
+    in segments (December 2026: six NYC plants rescaled from March 2024 on,
+    earlier weeks untouched), so one line over the whole history fails even
+    though each segment is a clean rescaling. Use it only where the mapping
+    is applied to recent weeks alone (NYC's fill-in), not to a whole series.
     Returns dict alpha, beta, resid_sd, n_weeks, restated, ok."""
     weeks = sorted(set(snapshot) & set(current))
+    if last_weeks:
+        weeks = weeks[-last_weeks:]
     pairs = [(snapshot[w], current[w]) for w in weeks]
     if len(pairs) < 10:
         return {"alpha": 0.0, "beta": 1.0, "resid_sd": 0.0, "n_weeks": len(pairs), "restated": False, "ok": False}
@@ -212,7 +219,8 @@ def nyc_series(nyc_rows, cdc_ny_rows, cfg):
     translated: log10 copies/L = slope * log10 WVAL + intercept, intercept from
     the last `intercept_weeks` weeks where both exist; these weeks are
     provisional. METHOD_CHECK if NYC's values moved against CDC's by more than
-    x1.5 since the freeze, or if CDC's history changed beyond a rescaling.
+    x1.5 since the freeze, or if CDC's history over the newest
+    `nyc_recent_weeks` shared weeks changed beyond a rescaling.
     City value = population-weighted mean over reporting plants of
     (plant value - frozen plant offset)."""
     c = cfg["cities"]["nyc"]
@@ -254,9 +262,11 @@ def nyc_series(nyc_rows, cdc_ny_rows, cfg):
     mapped, problems = {}, []
     for plant, cur in cdc.items():
         snap = {date.fromisoformat(k): v for k, v in s["cdc_snapshot_log10_wval"].get(plant, {}).items()}
-        m = restatement_map(snap, cur, rc)
+        # The mapping is only used for the newest weeks (intercept window and fill-in),
+        # so it is fitted and checked on the newest shared weeks only.
+        m = restatement_map(snap, cur, rc, last_weeks=rc.get("nyc_recent_weeks", 26))
         if not m["ok"]:
-            problems.append(f"{plant}: CDC history changed beyond a rescaling (residual SD {m['resid_sd']:.3f})")
+            problems.append(f"{plant}: CDC's recent history changed beyond a rescaling (residual SD {m['resid_sd']:.3f})")
         mapped[plant] = {w: (v - m["alpha"]) / m["beta"] for w, v in cur.items()}
 
     # Translation intercepts and the silent-method-change check.

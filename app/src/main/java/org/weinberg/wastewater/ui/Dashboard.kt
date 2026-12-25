@@ -43,6 +43,7 @@ import org.weinberg.wastewater.analytics.Analytics
 import org.weinberg.wastewater.analytics.Assessment
 import org.weinberg.wastewater.analytics.Phase
 import org.weinberg.wastewater.data.Cities
+import org.weinberg.wastewater.data.CrossCheck
 import org.weinberg.wastewater.data.PathogenData
 import org.weinberg.wastewater.data.Pathogens
 import org.weinberg.wastewater.data.Readout
@@ -82,6 +83,7 @@ fun DashboardScreen(state: UiState, pathogenId: String, onPathogen: (String) -> 
         } else {
             HeadlineCard(p, a, state.refreshing, city.generatedAt)
             if (a.hasReadout) { Spacer(Modifier.height(12.dp)); ThresholdCard(p, a) }
+            p.crossCheck?.takeIf { a.hasReadout && it.headline != null }?.let { Spacer(Modifier.height(12.dp)); CrossCheckCard(it) }
             Spacer(Modifier.height(12.dp))
             TrendCard(p, a, state.settings.highPercentile)
             Spacer(Modifier.height(12.dp))
@@ -135,6 +137,25 @@ private fun AlarmCard(r: Readout) {
             Text("A laboratory or method change (or a CDC history rewrite) means new values are no longer comparable with the frozen calibration. " +
                 "The threshold readout, level, trend and alerts for COVID are withheld until the conversion is refitted in the methods project (status: ${r.status}).",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+}
+
+@Composable
+private fun CrossCheckCard(c: CrossCheck) {
+    val tint = if (c.diverging) Palette.rising else MaterialTheme.colorScheme.onSurfaceVariant
+    Card(colors = CardDefaults.cardColors(containerColor = tint.copy(alpha = if (c.diverging) 0.12f else 0.06f))) {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            Text("Weekly cross-check", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.height(4.dp))
+            Text(c.headline ?: "", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = if (c.diverging) Palette.rising else MaterialTheme.colorScheme.onSurface)
+            c.detail?.let { Spacer(Modifier.height(4.dp)); Text(it, style = MaterialTheme.typography.bodyMedium) }
+            Spacer(Modifier.height(6.dp))
+            val notes = buildList {
+                add("RKI sentinel: doctors' samples positive for COVID × respiratory illness reported in eastern Germany, the estimate the conversion was fitted to")
+                c.rkiPublished?.let { add("RKI's own national figure, week ${it.isoWeek.takeLast(2).trimStart('0')}: about ${it.per100k} new cases per 100,000") }
+            }.joinToString(" · ")
+            Text(notes, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

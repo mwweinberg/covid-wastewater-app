@@ -3397,7 +3397,8 @@
  "cdc_restatement": {
   "drop_top_share": 0.02,
   "tolerance": 0.01,
-  "max_resid_sd_log10": 0.05
+  "max_resid_sd_log10": 0.05,
+  "nyc_recent_weeks": 26
  },
  "cdc_category_cutoffs_2026_08": {
   "covid": [

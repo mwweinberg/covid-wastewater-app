@@ -88,7 +88,7 @@ Correct values (verified against CDC's method page and the `site_wval_category` 
 | Status | Trigger |
 |---|---|
 | `LAB_CHANGE_ALARM` | Berlin: a new `laborwechsel == "ja"` after 2024-04-03. NYC: an unknown `technology` value. DC: a new CDC `source` (testing lab) for Blue Plains. |
-| `METHOD_CHECK` (NYC) | NYC's copies/L shift by more than ×1.5 against CDC's index for the same plants (a silent method change), or CDC's NYC history changes beyond a rescaling. |
+| `METHOD_CHECK` (NYC) | NYC's copies/L shift by more than ×1.5 against CDC's index for the same plants (a silent method change), or CDC's NYC history over the newest 26 shared weeks changes beyond a rescaling (see CHANGES.md, 2026-12-25). |
 | `RESTATEMENT_CHECK` (DC) | CDC rewrote DC's history in a way that isn't a pure rescaling. Ordinary restatements (every 1 April / 1 October) are absorbed automatically. |
 
 **This must be loud** (user requirement): show a prominent banner in place of the readout with the module's `message`, and send a notification. The old analytics must not keep producing a COVID alert from non-comparable data. Fixing it requires a refit in the methods project.

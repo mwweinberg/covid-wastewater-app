@@ -35,6 +35,8 @@ data class PathogenData(
     val reference: ReferenceSeries? = null,
     /** COVID only: prevalence readout against the reference threshold, from the methods project's frozen fit. */
     val threshold: ThresholdBlock? = null,
+    /** Berlin COVID only: weekly comparison with RKI's ARE-Wochenbericht (pipeline/rki_crosscheck.py). */
+    val crossCheck: CrossCheck? = null,
     val note: String = "",
 ) {
     val isConcentration get() = scale == "concentration"
@@ -80,6 +82,22 @@ data class ThresholdBlock(
     val readout: Readout? = null,
     val chart: List<ChartPoint> = emptyList(),
 )
+
+/** [status]: "consistent", "wastewater_higher", "wastewater_lower" or "unavailable". Informational; never changes the readout. */
+@Serializable
+data class CrossCheck(
+    val status: String = "unavailable",
+    val headline: String? = null,
+    val detail: String? = null,
+    val reportWeek: String? = null,
+    val rkiPublished: RkiPublished? = null,
+) {
+    val diverging get() = status == "wastewater_higher" || status == "wastewater_lower"
+}
+
+/** RKI's own printed national estimate, when a report states one. */
+@Serializable
+data class RkiPublished(val isoWeek: String = "", val per100k: Int = 0, val prevalence: Double? = null)
 
 /** Output of wastewater_threshold.readout(), camelCased. When [available] is false, [status]/[message] carry an alarm. */
 @Serializable
