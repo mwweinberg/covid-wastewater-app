@@ -1,20 +1,7 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-26T21:47:35+00:00",
+ "generatedAt": "2026-12-27T13:12:06+00:00",
  "cities": [
-  {
-   "cityId": "berlin",
-   "cityName": "Berlin",
-   "file": "berlin.json",
-   "pathogens": [
-    "covid",
-    "fluA",
-    "fluB",
-    "rsv"
-   ],
-   "latestSampleDate": "2026-12-13",
-   "readout": "Well above the threshold (estimated for today)"
-  },
   {
    "cityId": "nyc",
    "cityName": "New York City",
